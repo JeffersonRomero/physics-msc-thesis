@@ -1,4 +1,6 @@
-# Arctic Aerosol Radiative Effects
+# Physics MSc Thesis
+
+## Shortwave aerosol radiative effects in the European Arctic
 
 **Alexander Romero Márquez** · MSc in Physics, University of Valladolid
 
@@ -16,11 +18,11 @@ From the repository root in a Miniforge terminal:
 
 ~~~sh
 conda env create -f environment.yml
-conda activate arctic-aerosol-radiative-effects
+conda activate physics-msc-thesis
 python reproduction/reproduce_radiative_effect.py
 ~~~
 
-The script reads the archived libRadtran outputs and the original interpolated AOD workbooks. It sums the net UV, VIS and NIR fluxes for each simulation, applies the original unit conversion, and subtracts the aerosol-free result from the aerosol result at each level. It also calculates hourly ARE divided by AOD at 440 nm. The daily means of those ratios are distinct from the slopes fitted across the daily means in the poster.
+The analysis starts from the archived libRadtran outputs and the original interpolated AOD workbooks. It sums the net UV, VIS and NIR fluxes for each simulation, applies the original unit conversion, and subtracts the aerosol-free result from the aerosol result at each level. It also calculates hourly ARE divided by AOD at 440 nm. The daily means of those ratios are distinct from the slopes fitted across the daily means in the poster.
 
 The analysis aligns the three bands and the AOD by UTC hour. It checks all seven daily rows, including standard deviations, against the two archived result tables. The [Excel workbook](ARE_AFE_stats.xlsx) includes 23:00 UTC on 24 July 2020. The [text export](ARE_AFE_stats.txt) ends at 22:00 UTC on that date. The script reproduces both windows and writes the hourly and daily tables and the figure to the local results directory.
 
@@ -35,12 +37,8 @@ The analysis aligns the three bands and the AOD by UTC hour. It checks all seven
 | Event spreadsheets and NetCDF files | Event selections, interpolated hourly AOD, ozone, column water vapour and albedo |
 | [Model inputs](INPUTS.zip) and [model outputs](OUTPUTS.zip) | Archived libRadtran files for the seven dates |
 
-Run the following command to extract the five archives and copy the original notebooks and their related inputs into a separate workspace. Run the original notebooks from that workspace so their relative paths resolve and generated files stay separate from the originals.
+Run the following command to extract the five archives and copy the original notebooks and their related inputs into a separate workspace. The workspace is convenient for reviewing the original notebooks alongside their inputs. The script above is the verified entry point for reproducing the radiative results.
 
 ~~~sh
 python reproduction/prepare_workspace.py
 ~~~
-
-## Regenerate the simulations
-
-The Python reproduction above starts from the archived solver outputs. Generating those outputs again requires libRadtran 2.0.2 and a copy of the original near-infrared wavelength grid, **splineNIR.txt**. The input decks reference this file and the solver data directory through absolute paths from the original Linux environment. The grid file was absent from the uploaded repository and archives. The original solar and lunar notebooks still need an end-to-end replay.

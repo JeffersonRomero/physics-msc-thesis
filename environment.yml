@@ -1,4 +1,4 @@
-name: arctic-aerosol-radiative-effects
+name: physics-msc-thesis
 channels:
   - conda-forge
 dependencies:
