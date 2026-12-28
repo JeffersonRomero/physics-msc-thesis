@@ -1,0 +1,9 @@
+name: arctic-aerosol-radiative-effects
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy=2
+  - pandas=2.3
+  - matplotlib
+  - openpyxl
