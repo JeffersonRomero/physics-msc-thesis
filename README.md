@@ -8,6 +8,8 @@ This thesis examines the shortwave aerosol radiative effect during high-turbidit
 
 [Research poster](Poster.pdf) · [Full thesis in Spanish](https://uvadoc.uva.es/handle/10324/79085)
 
+[Personal website](https://jeffersonromero.github.io/#trabajos) · [Physics MSc coursework](https://github.com/JeffersonRomero/physics-msc-coursework)
+
 ![Hourly shortwave aerosol radiative effect at the surface and top of the atmosphere on 5 August 2018](reproduction/event-1-radiative-effect.png)
 
 On 5 August 2018, the mean shortwave aerosol effect across the selected hours was **−10.36 W m⁻² at the surface** and **−10.03 W m⁻² at the top of the atmosphere**.
